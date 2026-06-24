@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard RSVP — Maria Alejandra & Juan David</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: #fafaf8;
+      color: #1a1a18;
+      min-height: 100vh;
+    }
+
+    .page {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 5rem;
+    }
+
+    /* HEADER */
+    .header {
+      text-align: center;
+      padding-bottom: 2rem;
+      border-bottom: 0.5px solid #d8d6ce;
+      margin-bottom: 2.5rem;
+    }
+
+    .header-eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #888780;
+      margin-bottom: 0.75rem;
+    }
+
+    .header-script {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 40px;
+      font-weight: 300;
+      font-style: italic;
+      color: #1a1a18;
+      line-height: 1.1;
+      margin-bottom: 0.25rem;
+    }
+
+    .header-names {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #1a1a18;
+      margin-bottom: 0.5rem;
+    }
+
+    .header-date {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #888780;
+    }
+
+    /* LIVE BADGE */
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #4a7c59;
+      background: #edf5f0;
+      border: 0.5px solid #b8d9c5;
+      border-radius: 100px;
+      padding: 5px 12px;
+      margin-top: 1rem;
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      background: #4a7c59;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    /* STAT CARDS */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .stat-card {
+      background: #fff;
+      border: 0.5px solid #d8d6ce;
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+    }
+
+    .stat-label {
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #888780;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 42px;
+      font-weight: 300;
+      color: #1a1a18;
+      line-height: 1;
+    }
+
+    .stat-sub {
+      font-size: 10px;
+      color: #b0aea6;
+      margin-top: 4px;
+    }
+
+    /* TABLE */
+    .table-wrap {
+      background: #fff;
+      border: 0.5px solid #d8d6ce;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .table-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 1.5rem;
+      border-bottom: 0.5px solid #ebe9e2;
+    }
+
+    .table-title {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #888780;
+    }
+
+    .refresh-btn {
+      background: none;
+      border: 0.5px solid #d8d6ce;
+      border-radius: 8px;
+      color: #888780;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      padding: 5px 12px;
+      cursor: pointer;
+      font-family: 'Montserrat', sans-serif;
+      transition: all 0.15s;
+    }
+
+    .refresh-btn:hover { border-color: #1a1a18; color: #1a1a18; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead th {
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #888780;
+      font-weight: 400;
+      text-align: left;
+      padding: 0.875rem 1.5rem;
+      border-bottom: 0.5px solid #ebe9e2;
+      background: #fafaf8;
+    }
+
+    tbody tr {
+      border-bottom: 0.5px solid #f0ede6;
+      transition: background 0.1s;
+    }
+
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: #fafaf8; }
+
+    tbody td {
+      font-size: 13px;
+      font-weight: 300;
+      color: #1a1a18;
+      padding: 1rem 1.5rem;
+      vertical-align: middle;
+    }
+
+    .td-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15px;
+      color: #b0aea6;
+      width: 40px;
+    }
+
+    .td-name {
+      font-weight: 400;
+    }
+
+    .diet-pill {
+      display: inline-block;
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      border-radius: 100px;
+      padding: 4px 10px;
+      font-weight: 400;
+    }
+
+    .diet-ninguna    { background: #f0ede6; color: #888780; }
+    .diet-vegetariano{ background: #edf5f0; color: #4a7c59; border: 0.5px solid #b8d9c5; }
+    .diet-vegano     { background: #eaf3e6; color: #3d7048; border: 0.5px solid #aed4a0; }
+    .diet-sin-gluten { background: #fdf3e7; color: #8a6020; border: 0.5px solid #f0cc88; }
+    .diet-sin-lactosa{ background: #eef0fb; color: #4a52a0; border: 0.5px solid #b8bcec; }
+    .diet-otra       { background: #faeef0; color: #9a3a48; border: 0.5px solid #e8b0b8; }
+
+    .td-other {
+      font-size: 12px;
+      color: #888780;
+      font-style: italic;
+    }
+
+    .td-date {
+      font-size: 11px;
+      color: #b0aea6;
+      white-space: nowrap;
+    }
+
+    /* EMPTY / LOADING */
+    .state-row td {
+      text-align: center;
+      padding: 3rem;
+      color: #b0aea6;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+    }
+
+    .state-script {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-style: italic;
+      font-weight: 300;
+      display: block;
+      margin-bottom: 0.5rem;
+      color: #d8d6ce;
+    }
+
+    /* NEW ROW HIGHLIGHT */
+    @keyframes fadeIn {
+      from { background: #edf5f0; }
+      to   { background: transparent; }
+    }
+
+    .row-new { animation: fadeIn 2s ease-out forwards; }
+
+    /* RESPONSIVE */
+    @media (max-width: 600px) {
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .stat-card:last-child { grid-column: span 2; }
+      thead th:nth-child(4),
+      tbody td:nth-child(4) { display: none; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <p class="header-eyebrow">Dashboard de confirmaciones</p>
+    <div class="header-script">RSVP</div>
+    <div class="header-names">Maria Alejandra &amp; Juan David</div>
+    <div class="header-date">8 de agosto, 2026 &nbsp;·&nbsp; Medellín, Colombia</div>
+    <div class="live-badge">
+      <span class="live-dot"></span>
+      En vivo
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">Total invitados</div>
+      <div class="stat-value" id="stat-total">—</div>
+      <div class="stat-sub">confirmados</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Con restricción</div>
+      <div class="stat-value" id="stat-restriction">—</div>
+      <div class="stat-sub">tienen dieta especial</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Confirmaciones</div>
+      <div class="stat-value" id="stat-groups">—</div>
+      <div class="stat-sub">grupos / familias</div>
+    </div>
+  </div>
+
+  <!-- TABLE -->
+  <div class="table-wrap">
+    <div class="table-header">
+      <span class="table-title">Invitados confirmados</span>
+      <button class="refresh-btn" id="refresh-btn">↻ Actualizar</button>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Nombre</th>
+          <th>Restricción</th>
+          <th>Detalle</th>
+          <th>Fecha</th>
+        </tr>
+      </thead>
+      <tbody id="guests-tbody">
+        <tr class="state-row">
+          <td colspan="5">
+            <span class="state-script">Cargando…</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+(function () {
+  var SB_URL = 'https://wtmycrojbkvpoqedvhws.supabase.co';
+  var SB_KEY = 'sb_publishable_bQuQwMSzwElIbfbizFY7Pg_lcN5AUTu';
+  var db = window.supabase.createClient(SB_URL, SB_KEY);
+
+  var allGuests = [];
+
+  /* ── FORMAT DATE ── */
+  function fmtDate(iso) {
+    var d = new Date(iso);
+    return d.toLocaleDateString('es-CO', { day: '2-digit', month: 'short', year: 'numeric' })
+      + ' ' + d.toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' });
+  }
+
+  /* ── DIET LABEL ── */
+  var dietLabels = {
+    'ninguna':     'Ninguna',
+    'vegetariano': 'Vegetariano',
+    'vegano':      'Vegano',
+    'sin-gluten':  'Sin gluten',
+    'sin-lactosa': 'Sin lactosa',
+    'otra':        'Otra',
+  };
+
+  /* ── RENDER TABLE ── */
+  function renderTable(guests, newId) {
+    var tbody = document.getElementById('guests-tbody');
+
+    if (!guests.length) {
+      tbody.innerHTML = '<tr class="state-row"><td colspan="5"><span class="state-script">Aún no hay confirmaciones</span>Esperando invitados…</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = guests.map(function(g, i) {
+      var dietClass = 'diet-' + (g.dietary_restriction || 'ninguna');
+      var dietLabel = dietLabels[g.dietary_restriction] || g.dietary_restriction;
+      var isNew = g.id === newId ? ' row-new' : '';
+      var other = g.dietary_other ? '<span class="td-other">' + g.dietary_other + '</span>' : '<span style="color:#d8d6ce">—</span>';
+
+      return '<tr class="' + isNew + '">' +
+        '<td class="td-num">' + (i + 1) + '</td>' +
+        '<td class="td-name">' + g.full_name + '</td>' +
+        '<td><span class="diet-pill ' + dietClass + '">' + dietLabel + '</span></td>' +
+        '<td>' + other + '</td>' +
+        '<td class="td-date">' + fmtDate(g.created_at) + '</td>' +
+        '</tr>';
+    }).join('');
+  }
+
+  /* ── UPDATE STATS ── */
+  function updateStats(guests) {
+    document.getElementById('stat-total').textContent = guests.length;
+
+    var withRestriction = guests.filter(function(g) {
+      return g.dietary_restriction && g.dietary_restriction !== 'ninguna';
+    }).length;
+    document.getElementById('stat-restriction').textContent = withRestriction;
+  }
+
+  /* ── FETCH GROUPS COUNT ── */
+  function fetchGroupsCount() {
+    db.from('rsvp_responses').select('id', { count: 'exact', head: true })
+      .then(function(res) {
+        document.getElementById('stat-groups').textContent = res.count !== null ? res.count : '—';
+      });
+  }
+
+  /* ── FETCH ALL GUESTS ── */
+  function fetchGuests(newId) {
+    db.from('guests')
+      .select('*')
+      .order('created_at', { ascending: true })
+      .then(function(res) {
+        if (res.error) { console.error(res.error); return; }
+        allGuests = res.data || [];
+        renderTable(allGuests, newId || null);
+        updateStats(allGuests);
+        fetchGroupsCount();
+      });
+  }
+
+  /* ── REALTIME SUBSCRIPTION ── */
+  db.channel('guests-live')
+    .on('postgres_changes', {
+      event: 'INSERT',
+      schema: 'public',
+      table: 'guests',
+    }, function(payload) {
+      allGuests.push(payload.new);
+      renderTable(allGuests, payload.new.id);
+      updateStats(allGuests);
+      fetchGroupsCount();
+    })
+    .subscribe();
+
+  /* ── REFRESH BUTTON ── */
+  document.getElementById('refresh-btn').addEventListener('click', function() {
+    fetchGuests();
+  });
+
+  /* ── INIT ── */
+  fetchGuests();
+})();
+</script>
+</body>
+</html>
